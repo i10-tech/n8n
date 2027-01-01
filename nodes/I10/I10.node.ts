@@ -1,0 +1,289 @@
+import type {
+  INodeType,
+  INodeTypeDescription,
+  IWebhookFunctions,
+} from 'n8n-workflow';
+import { NodeConnectionTypes } from 'n8n-workflow';
+import * as account from './actions/account';
+import * as automations from './actions/automation';
+import * as broadcasts from './actions/broadcast';
+import * as contacts from './actions/contact';
+import * as contactProperties from './actions/contactProperty';
+import * as domains from './actions/domain';
+import * as email from './actions/email';
+import * as events from './actions/event';
+import * as inboxes from './actions/inbox';
+import * as inboxDrafts from './actions/inboxDraft';
+import * as inboxThreads from './actions/inboxThread';
+import * as logs from './actions/log';
+import * as receivingEmails from './actions/receivingEmail';
+import { router } from './actions/router';
+import * as securityChecks from './actions/securityCheck';
+import * as segments from './actions/segment';
+import * as suppressions from './actions/suppression';
+import * as templates from './actions/template';
+import * as topics from './actions/topic';
+import * as webhooks from './actions/webhook';
+import {
+  getBroadcasts,
+  getBroadcastsListSearch,
+  getContactProperties,
+  getContactPropertiesListSearch,
+  getContacts,
+  getContactsListSearch,
+  getDomains,
+  getDomainsListSearch,
+  getEmails,
+  getEmailsListSearch,
+  getInboxes,
+  getInboxesListSearch,
+  getInboxLabels,
+  getInboxLabelsListSearch,
+  getReceivedEmails,
+  getReceivedEmailsListSearch,
+  getSegments,
+  getSegmentsListSearch,
+  getSuppressions,
+  getSuppressionsListSearch,
+  getTemplates,
+  getTemplatesListSearch,
+  getTemplateVariables,
+  getTemplateVariablesListSearch,
+  getTopics,
+  getTopicsListSearch,
+  getWebhooks,
+  getWebhooksListSearch,
+} from './methods';
+import {
+  SEND_AND_WAIT_WAITING_TOOLTIP,
+  sendAndWaitWebhook,
+  sendAndWaitWebhooksDescription,
+} from './utils/sendAndWait';
+
+export class I10 implements INodeType {
+  description: INodeTypeDescription = {
+    displayName: 'i10',
+    name: 'i10',
+    icon: {
+      light: 'file:i10-icon-black.svg',
+      dark: 'file:i10-icon-white.svg',
+    },
+    group: ['output'],
+    version: [1, 2, 2.1],
+    usableAsTool: true,
+    description:
+      'Send emails, manage contacts, create broadcasts, handle templates, domains, segments, topics, and webhooks with i10',
+    subtitle:
+      '={{(() => { const resourceLabels = { account: "account", automations: "automation", broadcasts: "broadcast", contacts: "contact", contactProperties: "contact property", domains: "domain", email: "email", logs: "log", securityChecks: "security check", receivingEmails: "received email", inboxes: "inbox", inboxThreads: "inbox thread", inboxDrafts: "inbox draft", events: "event", segments: "segment", suppressions: "suppression", templates: "template", topics: "topic", webhooks: "webhook" }; const operationLabels = { retrieve: "get", sendBatch: "send batch", listAttachments: "list attachments", getAttachment: "get attachment", addToSegment: "add to segment", listSegments: "list segments", removeFromSegment: "remove from segment", getTopics: "get topics", updateTopics: "update topics", listRuns: "list runs", getRun: "get run", cancelRun: "cancel run", batchAdd: "batch add", batchRemove: "batch remove", listClickedLinks: "list clicked links", listRecipients: "list recipients", getMetrics: "get metrics", listGrants: "list grants", revokeGrant: "revoke grant", createImport: "create import", listImports: "list imports", getImport: "get import", getUsage: "get usage", rotateSigningSecret: "rotate signing secret", listEvents: "list events", getEvent: "get event", replayEvent: "replay event", listEventAttempts: "list event attempts", listFindings: "list findings", getAgent: "get agent settings", updateAgent: "update agent settings", createLabel: "create label", listLabels: "list labels", updateLabel: "update label", deleteLabel: "delete label", listEmails: "list emails", getEmail: "get email", addLabels: "add labels", setLabels: "set labels", removeLabel: "remove label" }; const resource = $parameter["resource"]; const operation = $parameter["operation"]; const resourceLabel = resourceLabels[resource] ?? resource; const operationLabel = operationLabels[operation] ?? operation; return operationLabel + ": " + resourceLabel; })() }}',
+    defaults: {
+      name: 'i10',
+    },
+    credentials: [
+      {
+        name: 'i10Api',
+        required: true,
+      },
+    ],
+    waitingNodeTooltip: SEND_AND_WAIT_WAITING_TOOLTIP,
+    webhooks: sendAndWaitWebhooksDescription,
+    inputs: [NodeConnectionTypes.Main],
+    outputs: [NodeConnectionTypes.Main],
+    properties: [
+      {
+        displayName:
+          'This node was saved by an older version of n8n-nodes-resend. Workflow is now Automation, Tracking Domain operations were removed, and list operations run once per execution. <a href="https://github.com/i10-tech/n8n#older-workflows" target="_blank">See what to update</a>.',
+        name: 'versionOneNotice',
+        type: 'notice',
+        default: '',
+        displayOptions: {
+          show: {
+            '@version': [1],
+          },
+        },
+      },
+      {
+        displayName: 'Resource',
+        name: 'resource',
+        type: 'options',
+        noDataExpression: true,
+        options: [
+          {
+            name: 'Account',
+            value: 'account',
+            description:
+              'Get account usage and plan limits, or manage the apps connected to your workspace',
+          },
+          {
+            name: 'Automation',
+            value: 'automations',
+            description:
+              'Create, update, delete, duplicate, stop, or list automated email sequences and monitor runs',
+          },
+          {
+            name: 'Broadcast',
+            value: 'broadcasts',
+            description:
+              'Create, send, update, or delete email broadcasts to reach multiple contacts at once',
+          },
+          {
+            name: 'Contact',
+            value: 'contacts',
+            description:
+              'Add, update, delete, or list contacts (email subscribers) and manage their segment and topic memberships',
+          },
+          {
+            name: 'Contact Property',
+            value: 'contactProperties',
+            description:
+              'Create, update, delete, or list custom contact properties (metadata fields) for storing additional contact information',
+          },
+          {
+            name: 'Domain',
+            value: 'domains',
+            description:
+              'Add, verify, update, or delete sending domains for email authentication and deliverability',
+          },
+          {
+            name: 'Email',
+            value: 'email',
+            description:
+              'Send single or batch emails, retrieve sent emails, cancel scheduled emails, or manage email attachments',
+          },
+          {
+            name: 'Event',
+            value: 'events',
+            description:
+              'Create, send, retrieve, update, or delete events for triggering automations',
+          },
+          {
+            name: 'Inbox',
+            value: 'inboxes',
+            description:
+              'Create, update, delete, or list inboxes, manage their labels, and configure the inbox AI agent',
+          },
+          {
+            name: 'Inbox Draft',
+            value: 'inboxDrafts',
+            description: 'Create, edit, and send unsent inbox drafts',
+          },
+          {
+            name: 'Inbox Thread',
+            value: 'inboxThreads',
+            description:
+              'Read, organize, reply to, and forward inbox conversation threads',
+          },
+          {
+            name: 'Log',
+            value: 'logs',
+            description:
+              'List and retrieve API request logs including methods, endpoints, and status codes',
+          },
+          {
+            name: 'Receiving Email',
+            value: 'receivingEmails',
+            description:
+              'List and retrieve received emails and their attachments from inbound email processing',
+          },
+          {
+            name: 'Security Check',
+            value: 'securityChecks',
+            description:
+              "List, get, and recheck the workspace's security checks, and list their findings",
+          },
+          {
+            name: 'Segment',
+            value: 'segments',
+            description:
+              'Create, update, delete, or list contact segments for grouping contacts based on criteria',
+          },
+          {
+            name: 'Suppression',
+            value: 'suppressions',
+            description:
+              'Add, remove, or list suppressed email addresses that i10 skips at send time to avoid hard bounces and spam complaints',
+          },
+          {
+            name: 'Template',
+            value: 'templates',
+            description:
+              'Create, update, publish, duplicate, or delete reusable email templates with dynamic variables',
+          },
+          {
+            name: 'Topic',
+            value: 'topics',
+            description:
+              'Create, update, delete, or list subscription topics for managing email preferences',
+          },
+          {
+            name: 'Webhook',
+            value: 'webhooks',
+            description:
+              'Create, update, delete, or list webhooks for receiving real-time notifications about email events',
+          },
+        ],
+        default: 'email',
+      },
+
+      ...account.descriptions,
+      ...automations.descriptions,
+      ...email.descriptions,
+      ...templates.descriptions,
+      ...domains.descriptions,
+      ...broadcasts.descriptions,
+      ...segments.descriptions,
+      ...suppressions.descriptions,
+      ...topics.descriptions,
+      ...contacts.descriptions,
+      ...contactProperties.descriptions,
+      ...webhooks.descriptions,
+      ...receivingEmails.descriptions,
+      ...events.descriptions,
+      ...inboxes.descriptions,
+      ...inboxThreads.descriptions,
+      ...inboxDrafts.descriptions,
+      ...logs.descriptions,
+      ...securityChecks.descriptions,
+    ],
+  };
+
+  methods = {
+    loadOptions: {
+      getBroadcasts,
+      getContactProperties,
+      getContacts,
+      getDomains,
+      getEmails,
+      getInboxes,
+      getInboxLabels,
+      getReceivedEmails,
+      getSegments,
+      getSuppressions,
+      getTemplateVariables,
+      getTemplates,
+      getTopics,
+      getWebhooks,
+    },
+    listSearch: {
+      getBroadcasts: getBroadcastsListSearch,
+      getContactProperties: getContactPropertiesListSearch,
+      getContacts: getContactsListSearch,
+      getDomains: getDomainsListSearch,
+      getEmails: getEmailsListSearch,
+      getInboxes: getInboxesListSearch,
+      getInboxLabels: getInboxLabelsListSearch,
+      getReceivedEmails: getReceivedEmailsListSearch,
+      getSegments: getSegmentsListSearch,
+      getSuppressions: getSuppressionsListSearch,
+      getTemplates: getTemplatesListSearch,
+      getTemplateVariables: getTemplateVariablesListSearch,
+      getTopics: getTopicsListSearch,
+      getWebhooks: getWebhooksListSearch,
+    },
+  };
+
+  webhook = async function (this: IWebhookFunctions) {
+    return sendAndWaitWebhook.call(this);
+  };
+
+  execute = router;
+}

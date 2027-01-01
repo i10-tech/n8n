@@ -1,0 +1,81 @@
+{
+  "name": "n8n-nodes-i10",
+  "version": "0.1.0",
+  "description": "i10 integration for n8n: email, broadcasts, templates, domains, contacts, segments, topics, webhooks, automations and events",
+  "keywords": [
+    "n8n-community-node-package",
+    "i10",
+    "email",
+    "webhook",
+    "n8n",
+    "automation",
+    "integration",
+    "broadcast",
+    "template",
+    "contacts"
+  ],
+  "license": "MIT",
+  "homepage": "https://docs.i10.tech",
+  "author": {
+    "name": "i10",
+    "email": "support@i10.tech"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/i10-tech/n8n.git"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=12.26.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "format": "biome format --write nodes credentials tests",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
+    "lint:n8n": "n8n-node lint",
+    "scan": "scan-community-package .",
+    "prepublishOnly": "pnpm run build && pnpm run lint && pnpm run test && pnpm run scan",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node e2e/run.mts"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/I10Api.credentials.js",
+      "dist/credentials/I10WebhookSigningSecretApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/I10/I10.node.js",
+      "dist/nodes/I10/I10Trigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@biomejs/biome": "~2.6.12",
+    "@n8n/node-cli": "^1.7.4",
+    "@n8n/scan-community-package": "1.9.0",
+    "@types/node": "^26.6.12",
+    "ajv": "^8.21.0",
+    "eslint": "9.29.0",
+    "tsdown": "^0.23.13",
+    "typescript": "~6.0.3",
+    "unrun": "^0.3.1",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "bugs": {
+    "url": "https://github.com/i10-tech/n8n/issues"
+  }
+}

@@ -1,0 +1,2564 @@
+[
+  {
+    "resource": "account",
+    "operation": "getUsage",
+    "parameters": {},
+    "request": {
+      "method": "GET",
+      "path": "/usage"
+    }
+  },
+  {
+    "resource": "account",
+    "operation": "listGrants",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/oauth/grants",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "account",
+    "operation": "revokeGrant",
+    "parameters": {
+      "oauthGrantId": "grant 1"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/oauth/grants/grant%201"
+    }
+  },
+  {
+    "resource": "automations",
+    "operation": "cancelRun",
+    "parameters": {
+      "automationId": "auto_1",
+      "runId": "run_1"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/automations/auto_1/runs/run_1/cancel"
+    }
+  },
+  {
+    "resource": "automations",
+    "operation": "create",
+    "parameters": {
+      "automationName": "Onboarding",
+      "automationSteps": "[{\"key\":\"s1\",\"type\":\"trigger\",\"config\":{\"event_name\":\"signup\"}}]",
+      "automationConnections": "[]",
+      "additionalOptions": {
+        "status": "disabled"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/automations",
+      "body": {
+        "name": "Onboarding",
+        "steps": [
+          {
+            "key": "s1",
+            "type": "trigger",
+            "config": {
+              "event_name": "signup"
+            }
+          }
+        ],
+        "connections": [],
+        "status": "disabled"
+      }
+    }
+  },
+  {
+    "resource": "automations",
+    "operation": "delete",
+    "parameters": {
+      "automationId": "auto_1"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/automations/auto_1"
+    }
+  },
+  {
+    "resource": "automations",
+    "operation": "duplicate",
+    "parameters": {
+      "automationId": "auto_1"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/automations/auto_1/duplicate"
+    }
+  },
+  {
+    "resource": "automations",
+    "operation": "get",
+    "parameters": {
+      "automationId": "auto_1"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/automations/auto_1"
+    }
+  },
+  {
+    "resource": "automations",
+    "operation": "getRun",
+    "parameters": {
+      "automationId": "auto_1",
+      "runId": "run_1"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/automations/auto_1/runs/run_1"
+    }
+  },
+  {
+    "resource": "automations",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/automations",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "automations",
+    "operation": "listRuns",
+    "parameters": {
+      "automationId": "auto_1"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/automations/auto_1/runs",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "automations",
+    "operation": "stop",
+    "parameters": {
+      "automationId": "auto_1"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/automations/auto_1/stop"
+    }
+  },
+  {
+    "resource": "automations",
+    "operation": "update",
+    "parameters": {
+      "automationId": "auto_1",
+      "automationStatus": "enabled"
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/automations/auto_1",
+      "body": {
+        "status": "enabled"
+      }
+    }
+  },
+  {
+    "resource": "broadcasts",
+    "operation": "cancel",
+    "parameters": {
+      "broadcastId": {
+        "mode": "id",
+        "value": "bc 1"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/broadcasts/bc%201/cancel"
+    }
+  },
+  {
+    "resource": "broadcasts",
+    "operation": "create",
+    "parameters": {
+      "segmentId": {
+        "mode": "id",
+        "value": "seg_1"
+      },
+      "broadcastFrom": "news@example.com",
+      "broadcastSubject": "Monthly update",
+      "broadcastHtml": "<p>Hi</p>",
+      "broadcastCreateOptions": {
+        "name": "March",
+        "replyTo": "reply@example.com",
+        "text": "Hi",
+        "topicId": "topic_1"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/broadcasts",
+      "body": {
+        "segment_id": "seg_1",
+        "from": "news@example.com",
+        "subject": "Monthly update",
+        "html": "<p>Hi</p>",
+        "name": "March",
+        "reply_to": "reply@example.com",
+        "text": "Hi",
+        "topic_id": "topic_1"
+      }
+    }
+  },
+  {
+    "resource": "broadcasts",
+    "operation": "delete",
+    "parameters": {
+      "broadcastId": {
+        "mode": "id",
+        "value": "bc_1"
+      }
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/broadcasts/bc_1"
+    }
+  },
+  {
+    "resource": "broadcasts",
+    "operation": "duplicate",
+    "parameters": {
+      "broadcastId": {
+        "mode": "id",
+        "value": "bc_1"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/broadcasts/bc_1/duplicate"
+    }
+  },
+  {
+    "resource": "broadcasts",
+    "operation": "get",
+    "parameters": {
+      "broadcastId": {
+        "mode": "id",
+        "value": "bc 1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/broadcasts/bc%201"
+    }
+  },
+  {
+    "resource": "broadcasts",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/broadcasts",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "broadcasts",
+    "operation": "listClickedLinks",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50,
+      "broadcastIdClickedLinks": {
+        "mode": "id",
+        "value": "bc 1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/broadcasts/bc%201/clicked-links",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "broadcasts",
+    "operation": "listRecipients",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50,
+      "broadcastIdRecipients": {
+        "mode": "id",
+        "value": "bc 1"
+      },
+      "recipientType": "sent"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/broadcasts/bc%201/recipients",
+      "query": {
+        "limit": "50",
+        "type": "sent"
+      }
+    }
+  },
+  {
+    "resource": "broadcasts",
+    "operation": "send",
+    "parameters": {
+      "broadcastId": {
+        "mode": "id",
+        "value": "bc_1"
+      },
+      "broadcastSendOptions": {
+        "scheduledAt": "in 1 hour"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/broadcasts/bc_1/send",
+      "body": {
+        "scheduled_at": "in 1 hour"
+      }
+    }
+  },
+  {
+    "resource": "broadcasts",
+    "operation": "update",
+    "parameters": {
+      "broadcastId": {
+        "mode": "id",
+        "value": "bc_1"
+      },
+      "broadcastUpdateFields": {
+        "from": "news@example.com",
+        "html": "<p>Hi</p>",
+        "name": "April",
+        "replyTo": "reply@example.com",
+        "subject": "Update",
+        "segmentId": "seg_2",
+        "text": "Hi",
+        "topicId": "topic_2"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/broadcasts/bc_1",
+      "body": {
+        "from": "news@example.com",
+        "html": "<p>Hi</p>",
+        "name": "April",
+        "reply_to": "reply@example.com",
+        "subject": "Update",
+        "segment_id": "seg_2",
+        "text": "Hi",
+        "topic_id": "topic_2"
+      }
+    }
+  },
+  {
+    "resource": "contactProperties",
+    "operation": "create",
+    "parameters": {
+      "contactPropertyKey": "plan",
+      "contactPropertyType": "string",
+      "contactPropertyFallbackValue": "free"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/contact-properties",
+      "body": {
+        "key": "plan",
+        "type": "string",
+        "fallback_value": "free"
+      }
+    }
+  },
+  {
+    "resource": "contactProperties",
+    "operation": "delete",
+    "parameters": {
+      "contactPropertyId": {
+        "mode": "id",
+        "value": "cp_1"
+      }
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/contact-properties/cp_1"
+    }
+  },
+  {
+    "resource": "contactProperties",
+    "operation": "get",
+    "parameters": {
+      "contactPropertyId": {
+        "mode": "id",
+        "value": "cp_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/contact-properties/cp_1"
+    }
+  },
+  {
+    "resource": "contactProperties",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/contact-properties",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "contactProperties",
+    "operation": "update",
+    "parameters": {
+      "contactPropertyId": {
+        "mode": "id",
+        "value": "cp_1"
+      },
+      "contactPropertyUpdateFields": {
+        "fallbackValue": "pro"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/contact-properties/cp_1",
+      "body": {
+        "fallback_value": "pro"
+      }
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "addToSegment",
+    "parameters": {
+      "contactIdAddSegment": {
+        "mode": "id",
+        "value": "c_1"
+      },
+      "segmentIdAdd": {
+        "mode": "id",
+        "value": "seg_1"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/contacts/c_1/segments/seg_1"
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "create",
+    "parameters": {
+      "email": "ada@example.com",
+      "contactCreateFields": {
+        "firstName": "Ada",
+        "lastName": "Lovelace",
+        "unsubscribed": false,
+        "properties": {
+          "properties": [
+            {
+              "key": "plan",
+              "value": "pro"
+            }
+          ]
+        },
+        "segments": {
+          "segments": [
+            {
+              "id": "seg_1"
+            }
+          ]
+        },
+        "topics": {
+          "topics": [
+            {
+              "id": "topic_1",
+              "subscription": "opt_in"
+            }
+          ]
+        }
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/contacts",
+      "body": {
+        "email": "ada@example.com",
+        "first_name": "Ada",
+        "last_name": "Lovelace",
+        "unsubscribed": false,
+        "properties": {
+          "plan": "pro"
+        },
+        "segments": [
+          {
+            "id": "seg_1"
+          }
+        ],
+        "topics": [
+          {
+            "id": "topic_1",
+            "subscription": "opt_in"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "createImport",
+    "parameters": {
+      "contactImportBinaryProperty": "data",
+      "contactImportFields": {
+        "columnMap": "{\"email\":\"Email\"}",
+        "onConflict": "upsert",
+        "segments": {
+          "segments": [
+            {
+              "id": "seg_1"
+            }
+          ]
+        },
+        "topics": {
+          "topics": [
+            {
+              "id": "topic_1",
+              "subscription": "opt_in"
+            }
+          ]
+        }
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/contacts/imports"
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "delete",
+    "parameters": {
+      "contactIdentifier": {
+        "mode": "id",
+        "value": "c_1"
+      }
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/contacts/c_1"
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "get",
+    "parameters": {
+      "contactIdentifier": {
+        "mode": "id",
+        "value": "ada@example.com"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/contacts/ada%40example.com"
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "getImport",
+    "parameters": {
+      "contactImportId": "imp 1"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/contacts/imports/imp%201"
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "getTopics",
+    "parameters": {
+      "contactIdGetTopics": {
+        "mode": "id",
+        "value": "c_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/contacts/c_1/topics",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50,
+      "segmentIdFilter": {
+        "mode": "id",
+        "value": "seg_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/segments/seg_1/contacts",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "listImports",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50,
+      "contactImportFilters": {
+        "status": "completed"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/contacts/imports",
+      "query": {
+        "limit": "50",
+        "status": "completed"
+      }
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "listSegments",
+    "parameters": {
+      "contactIdListSegments": {
+        "mode": "id",
+        "value": "c_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/contacts/c_1/segments",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "removeFromSegment",
+    "parameters": {
+      "contactIdRemoveSegment": {
+        "mode": "id",
+        "value": "c_1"
+      },
+      "segmentIdRemove": {
+        "mode": "id",
+        "value": "seg_1"
+      }
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/contacts/c_1/segments/seg_1"
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "update",
+    "parameters": {
+      "updateBy": "id",
+      "contactId": {
+        "mode": "id",
+        "value": "c_1"
+      },
+      "contactUpdateFields": {
+        "firstName": "Ada",
+        "unsubscribed": true
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/contacts/c_1",
+      "body": {
+        "first_name": "Ada",
+        "unsubscribed": true
+      }
+    }
+  },
+  {
+    "resource": "contacts",
+    "operation": "updateTopics",
+    "parameters": {
+      "contactIdUpdateTopics": {
+        "mode": "id",
+        "value": "c_1"
+      },
+      "topicsToUpdate": {
+        "topics": [
+          {
+            "id": "topic_1",
+            "subscription": "opt_out"
+          }
+        ]
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/contacts/c_1/topics",
+      "body": [
+        {
+          "id": "topic_1",
+          "subscription": "opt_out"
+        }
+      ]
+    }
+  },
+  {
+    "resource": "domains",
+    "operation": "claim",
+    "parameters": {
+      "domainName": "example.com",
+      "additionalOptions": {
+        "custom_return_path": "bounces",
+        "open_tracking": false,
+        "click_tracking": true,
+        "tracking_subdomain": "links"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/domains/claim",
+      "body": {
+        "name": "example.com",
+        "custom_return_path": "bounces",
+        "open_tracking": false,
+        "click_tracking": true,
+        "tracking_subdomain": "links"
+      }
+    }
+  },
+  {
+    "resource": "domains",
+    "operation": "create",
+    "parameters": {
+      "domainName": "example.com",
+      "additionalOptions": {
+        "customReturnPath": "bounces",
+        "openTracking": true,
+        "clickTracking": false,
+        "tls": "enforced",
+        "capabilities": {
+          "capabilitiesValues": {
+            "receiving": "enabled"
+          }
+        }
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/domains",
+      "body": {
+        "name": "example.com",
+        "custom_return_path": "bounces",
+        "open_tracking": true,
+        "click_tracking": false,
+        "tls": "enforced",
+        "capabilities": {
+          "sending": "enabled",
+          "receiving": "enabled"
+        }
+      }
+    }
+  },
+  {
+    "resource": "domains",
+    "operation": "delete",
+    "parameters": {
+      "domainId": {
+        "mode": "id",
+        "value": "dom_1"
+      }
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/domains/dom_1"
+    }
+  },
+  {
+    "resource": "domains",
+    "operation": "get",
+    "parameters": {
+      "domainId": {
+        "mode": "id",
+        "value": "dom_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/domains/dom_1"
+    }
+  },
+  {
+    "resource": "domains",
+    "operation": "getClaim",
+    "parameters": {
+      "domainId": {
+        "mode": "id",
+        "value": "dom_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/domains/dom_1/claim"
+    }
+  },
+  {
+    "resource": "domains",
+    "operation": "getConnectLink",
+    "parameters": {
+      "domainId": {
+        "mode": "id",
+        "value": "dom 1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/domains/dom%201/connect-link"
+    }
+  },
+  {
+    "resource": "domains",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/domains",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "domains",
+    "operation": "update",
+    "parameters": {
+      "domainId": {
+        "mode": "id",
+        "value": "dom_1"
+      },
+      "domainUpdateOptions": {
+        "clickTracking": true,
+        "openTracking": false,
+        "tls": "opportunistic"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/domains/dom_1",
+      "body": {
+        "click_tracking": true,
+        "open_tracking": false,
+        "tls": "opportunistic"
+      }
+    }
+  },
+  {
+    "resource": "domains",
+    "operation": "verify",
+    "parameters": {
+      "domainId": {
+        "mode": "id",
+        "value": "dom_1"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/domains/dom_1/verify"
+    }
+  },
+  {
+    "resource": "domains",
+    "operation": "verifyClaim",
+    "parameters": {
+      "domainId": {
+        "mode": "id",
+        "value": "dom_1"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/domains/dom_1/claim/verify"
+    }
+  },
+  {
+    "resource": "email",
+    "operation": "cancel",
+    "parameters": {
+      "emailId": {
+        "mode": "id",
+        "value": "em_1"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/emails/em_1/cancel"
+    }
+  },
+  {
+    "resource": "email",
+    "operation": "getAttachment",
+    "parameters": {
+      "emailId": {
+        "mode": "id",
+        "value": "e_1"
+      },
+      "attachmentId": "att_1"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/emails/e_1/attachments/att_1"
+    }
+  },
+  {
+    "resource": "email",
+    "operation": "getMetrics",
+    "parameters": {
+      "metricsOptions": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-08T00:00:00.000Z",
+        "timezone": "America/New_York",
+        "granularity": "daily",
+        "metrics": ["sent", "delivered", "open_rate"],
+        "dimensions": ["period", "domain"],
+        "domainIds": "dom_1, dom_2"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/emails/metrics",
+      "query": {
+        "start_date": "2026-07-01T00:00:00.000Z",
+        "end_date": "2026-07-08T00:00:00.000Z",
+        "timezone": "America/New_York",
+        "granularity": "daily",
+        "metrics": "sent,delivered,open_rate",
+        "dimensions": "period,domain",
+        "domain_id": "dom_1,dom_2"
+      }
+    }
+  },
+  {
+    "resource": "email",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/emails",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "email",
+    "operation": "listAttachments",
+    "parameters": {
+      "emailId": {
+        "mode": "id",
+        "value": "em_1"
+      },
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/emails/em_1/attachments",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "email",
+    "operation": "retrieve",
+    "parameters": {
+      "emailId": {
+        "mode": "id",
+        "value": "em_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/emails/em_1"
+    }
+  },
+  {
+    "resource": "email",
+    "operation": "send",
+    "parameters": {
+      "from": "Acme <hello@example.com>",
+      "to": "ada@example.com, grace@example.com",
+      "subject": "Hello",
+      "emailFormat": "both",
+      "html": "<p>Hi</p>",
+      "text": "Hi",
+      "additionalOptions": {
+        "cc": "cc@example.com",
+        "bcc": "bcc@example.com",
+        "replyTo": "reply@example.com",
+        "headers": {
+          "headers": [
+            {
+              "name": "X-Order",
+              "value": "7"
+            }
+          ]
+        },
+        "tags": {
+          "tags": [
+            {
+              "name": "campaign",
+              "value": "welcome"
+            }
+          ]
+        },
+        "attachments": {
+          "attachments": [
+            {
+              "attachmentType": "binaryData",
+              "binaryPropertyName": "data",
+              "filename": "note.txt"
+            },
+            {
+              "attachmentType": "url",
+              "fileUrl": "https://files.example.com/invoice.pdf",
+              "filename": "invoice.pdf"
+            }
+          ]
+        }
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/emails",
+      "body": {
+        "from": "Acme <hello@example.com>",
+        "to": ["ada@example.com", "grace@example.com"],
+        "subject": "Hello",
+        "html": "<p>Hi</p>",
+        "text": "Hi",
+        "cc": ["cc@example.com"],
+        "bcc": ["bcc@example.com"],
+        "reply_to": ["reply@example.com"],
+        "headers": {
+          "X-Order": "7"
+        },
+        "tags": [
+          {
+            "name": "campaign",
+            "value": "welcome"
+          }
+        ],
+        "attachments": [
+          {
+            "filename": "note.txt",
+            "content": "ZmlsZSBjb250ZW50"
+          },
+          {
+            "filename": "invoice.pdf",
+            "content": "ZmlsZSBhdCAvaW52b2ljZS5wZGY="
+          }
+        ]
+      }
+    }
+  },
+  {
+    "resource": "email",
+    "operation": "sendBatch",
+    "parameters": {
+      "emails": {
+        "emails": [
+          {
+            "from": "Acme <hello@example.com>",
+            "subject": "Hello",
+            "to": "ada@example.com",
+            "emailFormat": "html",
+            "html": "<p>1</p>"
+          },
+          {
+            "from": "Acme <hello@example.com>",
+            "subject": "Hello",
+            "to": "grace@example.com",
+            "emailFormat": "text",
+            "text": "2"
+          }
+        ]
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/emails/batch",
+      "body": [
+        {
+          "from": "Acme <hello@example.com>",
+          "subject": "Hello",
+          "to": ["ada@example.com"],
+          "html": "<p>1</p>"
+        },
+        {
+          "from": "Acme <hello@example.com>",
+          "subject": "Hello",
+          "to": ["grace@example.com"],
+          "text": "2"
+        }
+      ]
+    }
+  },
+  {
+    "resource": "email",
+    "operation": "share",
+    "parameters": {
+      "emailIdShare": {
+        "mode": "id",
+        "value": "e 1"
+      },
+      "expiresIn": "2 hours"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/emails/e%201/share",
+      "body": {
+        "expires_in": "2 hours"
+      }
+    }
+  },
+  {
+    "resource": "email",
+    "operation": "update",
+    "parameters": {
+      "emailId": {
+        "mode": "id",
+        "value": "em_1"
+      },
+      "scheduledAt": "2027-02-01T10:00:00Z"
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/emails/em_1",
+      "body": {
+        "scheduled_at": "2027-02-01T10:00:00Z"
+      }
+    }
+  },
+  {
+    "resource": "events",
+    "operation": "create",
+    "parameters": {
+      "eventName": "signup",
+      "eventSchema": "{\"plan\":\"string\"}"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/events",
+      "body": {
+        "name": "signup",
+        "schema": {
+          "plan": "string"
+        }
+      }
+    }
+  },
+  {
+    "resource": "events",
+    "operation": "delete",
+    "parameters": {
+      "eventIdentifier": "signup"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/events/signup"
+    }
+  },
+  {
+    "resource": "events",
+    "operation": "get",
+    "parameters": {
+      "eventIdentifier": "signup"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/events/signup"
+    }
+  },
+  {
+    "resource": "events",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/events",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "events",
+    "operation": "send",
+    "parameters": {
+      "eventName": "signup",
+      "identifyBy": "contactId",
+      "contactId": "c_1",
+      "eventPayload": "{\"plan\":\"pro\"}"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/events/send",
+      "body": {
+        "event": "signup",
+        "contact_id": "c_1",
+        "payload": {
+          "plan": "pro"
+        }
+      }
+    }
+  },
+  {
+    "resource": "events",
+    "operation": "update",
+    "parameters": {
+      "eventIdentifier": "signup",
+      "eventSchema": "null"
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/events/signup",
+      "body": {
+        "schema": null
+      }
+    }
+  },
+  {
+    "resource": "inboxDrafts",
+    "operation": "create",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxDraftFields": {
+        "to": "ada@example.org",
+        "subject": "Refund",
+        "html": "<p>Done</p>",
+        "threadId": "thr_1",
+        "replyToEmailId": "em_1"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/inboxes/inbox%201/drafts",
+      "body": {
+        "to": ["ada@example.org"],
+        "subject": "Refund",
+        "html": "<p>Done</p>",
+        "thread_id": "thr_1",
+        "reply_to_email_id": "em_1"
+      }
+    }
+  },
+  {
+    "resource": "inboxDrafts",
+    "operation": "delete",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxDraftId": "dr 1"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/inboxes/inbox%201/drafts/dr%201"
+    }
+  },
+  {
+    "resource": "inboxDrafts",
+    "operation": "get",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxDraftId": "dr 1"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/inboxes/inbox%201/drafts/dr%201"
+    }
+  },
+  {
+    "resource": "inboxDrafts",
+    "operation": "list",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "returnAll": false,
+      "limit": 10
+    },
+    "request": {
+      "method": "GET",
+      "path": "/inboxes/inbox%201/drafts",
+      "query": {
+        "limit": "10"
+      }
+    }
+  },
+  {
+    "resource": "inboxDrafts",
+    "operation": "send",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxDraftId": "dr 1"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/inboxes/inbox%201/drafts/dr%201/send"
+    }
+  },
+  {
+    "resource": "inboxDrafts",
+    "operation": "update",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxDraftId": "dr 1",
+      "inboxDraftUpdateFields": {
+        "subject": "New subject",
+        "cc": "a@example.com"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/inboxes/inbox%201/drafts/dr%201",
+      "body": {
+        "cc": ["a@example.com"],
+        "subject": "New subject"
+      }
+    }
+  },
+  {
+    "resource": "inboxThreads",
+    "operation": "addLabels",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxThreadId": "thr/1",
+      "inboxThreadLabelIds": ["lbl_1", "lbl_2"]
+    },
+    "request": {
+      "method": "POST",
+      "path": "/inboxes/inbox%201/threads/thr%2F1/labels",
+      "body": {
+        "labels": ["lbl_1", "lbl_2"]
+      }
+    }
+  },
+  {
+    "resource": "inboxThreads",
+    "operation": "delete",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxThreadId": "thr/1"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/inboxes/inbox%201/threads/thr%2F1"
+    }
+  },
+  {
+    "resource": "inboxThreads",
+    "operation": "forward",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxThreadId": "thr/1",
+      "inboxEmailId": "em 1",
+      "to": "x@example.com,y@example.com",
+      "inboxForwardOptions": {
+        "text": "FYI"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/inboxes/inbox%201/threads/thr%2F1/emails/em%201/forward",
+      "body": {
+        "to": ["x@example.com", "y@example.com"],
+        "text": "FYI"
+      }
+    }
+  },
+  {
+    "resource": "inboxThreads",
+    "operation": "get",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxThreadId": "thr/1"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/inboxes/inbox%201/threads/thr%2F1"
+    }
+  },
+  {
+    "resource": "inboxThreads",
+    "operation": "getEmail",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxThreadId": "thr/1",
+      "inboxEmailId": "em 1"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/inboxes/inbox%201/threads/thr%2F1/emails/em%201"
+    }
+  },
+  {
+    "resource": "inboxThreads",
+    "operation": "list",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "returnAll": false,
+      "limit": 10,
+      "inboxThreadFilters": {
+        "folders": ["inbox", "archive"],
+        "labels": ["lbl_1", "lbl_2"],
+        "read": "false"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/inboxes/inbox%201/threads",
+      "query": {
+        "limit": "10",
+        "folders": "inbox,archive",
+        "labels": "lbl_1,lbl_2",
+        "read": "false"
+      }
+    }
+  },
+  {
+    "resource": "inboxThreads",
+    "operation": "listEmails",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxThreadId": "thr/1",
+      "returnAll": false,
+      "limit": 10
+    },
+    "request": {
+      "method": "GET",
+      "path": "/inboxes/inbox%201/threads/thr%2F1/emails",
+      "query": {
+        "limit": "10"
+      }
+    }
+  },
+  {
+    "resource": "inboxThreads",
+    "operation": "removeLabel",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxThreadId": "thr/1",
+      "inboxThreadLabelId": "lbl 5"
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/inboxes/inbox%201/threads/thr%2F1/labels/lbl%205"
+    }
+  },
+  {
+    "resource": "inboxThreads",
+    "operation": "reply",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxThreadId": "thr/1",
+      "inboxEmailId": "em 1",
+      "html": "<p>Hi</p>",
+      "text": "",
+      "inboxReplyOptions": {
+        "cc": "a@example.com, b@example.com",
+        "bcc": "c@example.com",
+        "subject": "Re: hi"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/inboxes/inbox%201/threads/thr%2F1/emails/em%201/reply",
+      "body": {
+        "html": "<p>Hi</p>",
+        "cc": ["a@example.com", "b@example.com"],
+        "bcc": ["c@example.com"],
+        "subject": "Re: hi"
+      }
+    }
+  },
+  {
+    "resource": "inboxThreads",
+    "operation": "search",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "returnAll": false,
+      "limit": 10,
+      "inboxThreadSearchQuery": " invoice -draft ",
+      "inboxThreadSearchFilters": {
+        "from": "isabella@example.com, carolina@example.com",
+        "to": "support@example.com",
+        "cc": "cc@example.com",
+        "bcc": "bcc@example.com",
+        "hasAttachment": "true",
+        "startDate": "2026-09-01",
+        "endDate": " 2026-09-30 ",
+        "folders": ["inbox", "sent"],
+        "labels": ["lbl_1"],
+        "read": "true"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/inboxes/inbox%201/threads/search",
+      "query": {
+        "limit": "10",
+        "query": "invoice -draft",
+        "from": "isabella@example.com,carolina@example.com",
+        "to": "support@example.com",
+        "cc": "cc@example.com",
+        "bcc": "bcc@example.com",
+        "has_attachment": "true",
+        "start_date": "2026-09-01",
+        "end_date": "2026-09-30",
+        "folders": "inbox,sent",
+        "labels": "lbl_1",
+        "read": "true"
+      }
+    }
+  },
+  {
+    "resource": "inboxThreads",
+    "operation": "setLabels",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxThreadId": "thr/1",
+      "inboxThreadLabelIds": "lbl_3, lbl_4"
+    },
+    "request": {
+      "method": "PUT",
+      "path": "/inboxes/inbox%201/threads/thr%2F1/labels",
+      "body": {
+        "labels": ["lbl_3", "lbl_4"]
+      }
+    }
+  },
+  {
+    "resource": "inboxThreads",
+    "operation": "update",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxThreadId": "thr/1",
+      "inboxThreadUpdateFields": {
+        "read": false,
+        "folder": "spam"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/inboxes/inbox%201/threads/thr%2F1",
+      "body": {
+        "read": false,
+        "folder": "spam"
+      }
+    }
+  },
+  {
+    "resource": "inboxes",
+    "operation": "create",
+    "parameters": {
+      "inboxEmailAddress": "support@example.com",
+      "inboxCreateFields": {
+        "name": "Customer Support",
+        "fromName": "Ada from Support",
+        "forwarding": true
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/inboxes",
+      "body": {
+        "email_address": "support@example.com",
+        "name": "Customer Support",
+        "from_name": "Ada from Support",
+        "forwarding": true
+      }
+    }
+  },
+  {
+    "resource": "inboxes",
+    "operation": "createLabel",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxLabelName": "Urgent",
+      "inboxLabelCreateFields": {
+        "color": "#e5484d"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/inboxes/inbox%201/labels",
+      "body": {
+        "name": "Urgent",
+        "color": "#e5484d"
+      }
+    }
+  },
+  {
+    "resource": "inboxes",
+    "operation": "delete",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      }
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/inboxes/inbox%201"
+    }
+  },
+  {
+    "resource": "inboxes",
+    "operation": "deleteLabel",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxLabelId": {
+        "mode": "id",
+        "value": "label/1"
+      }
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/inboxes/inbox%201/labels/label%2F1"
+    }
+  },
+  {
+    "resource": "inboxes",
+    "operation": "get",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "support@example.com"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/inboxes/support%40example.com"
+    }
+  },
+  {
+    "resource": "inboxes",
+    "operation": "getAgent",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/inboxes/inbox%201/agent"
+    }
+  },
+  {
+    "resource": "inboxes",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 20
+    },
+    "request": {
+      "method": "GET",
+      "path": "/inboxes",
+      "query": {
+        "limit": "20"
+      }
+    }
+  },
+  {
+    "resource": "inboxes",
+    "operation": "listLabels",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/inboxes/inbox%201/labels"
+    }
+  },
+  {
+    "resource": "inboxes",
+    "operation": "update",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxUpdateFields": {
+        "name": "Support",
+        "fromName": "Ada"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/inboxes/inbox%201",
+      "body": {
+        "name": "Support",
+        "from_name": "Ada"
+      }
+    }
+  },
+  {
+    "resource": "inboxes",
+    "operation": "updateAgent",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxAgentUpdateFields": {
+        "instructions": "Escalate legal threats.",
+        "tone": "concise_casual",
+        "actions": ["draft_reply", "archive", "move_to_trash"]
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/inboxes/inbox%201/agent",
+      "body": {
+        "instructions": "Escalate legal threats.",
+        "tone": "concise_casual",
+        "actions": ["draft_reply", "archive", "move_to_trash"]
+      }
+    }
+  },
+  {
+    "resource": "inboxes",
+    "operation": "updateLabel",
+    "parameters": {
+      "inboxId": {
+        "mode": "id",
+        "value": "inbox 1"
+      },
+      "inboxLabelId": {
+        "mode": "id",
+        "value": "label/1"
+      },
+      "inboxLabelUpdateFields": {
+        "color": "#F76B15"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/inboxes/inbox%201/labels/label%2F1",
+      "body": {
+        "color": "#F76B15"
+      }
+    }
+  },
+  {
+    "resource": "logs",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/logs",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "logs",
+    "operation": "retrieve",
+    "parameters": {
+      "logId": "log_1"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/logs/log_1"
+    }
+  },
+  {
+    "resource": "receivingEmails",
+    "operation": "get",
+    "parameters": {
+      "receivedEmailId": {
+        "mode": "id",
+        "value": "re_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/emails/receiving/re_1"
+    }
+  },
+  {
+    "resource": "receivingEmails",
+    "operation": "getAttachment",
+    "parameters": {
+      "receivedEmailId": {
+        "mode": "id",
+        "value": "re_1"
+      },
+      "receivedAttachmentId": "att_1"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/emails/receiving/re_1/attachments/att_1"
+    }
+  },
+  {
+    "resource": "receivingEmails",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/emails/receiving",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "receivingEmails",
+    "operation": "listAttachments",
+    "parameters": {
+      "receivedEmailId": {
+        "mode": "id",
+        "value": "re_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/emails/receiving/re_1/attachments",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "securityChecks",
+    "operation": "get",
+    "parameters": {
+      "securityCheckId": "a/b?c"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/security-checks/a%2Fb%3Fc"
+    }
+  },
+  {
+    "resource": "securityChecks",
+    "operation": "list",
+    "parameters": {},
+    "request": {
+      "method": "GET",
+      "path": "/security-checks"
+    }
+  },
+  {
+    "resource": "securityChecks",
+    "operation": "listFindings",
+    "parameters": {
+      "securityCheckId": "a/b?c"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/security-checks/a%2Fb%3Fc/findings"
+    }
+  },
+  {
+    "resource": "securityChecks",
+    "operation": "recheck",
+    "parameters": {},
+    "request": {
+      "method": "POST",
+      "path": "/security-checks/recheck"
+    }
+  },
+  {
+    "resource": "segments",
+    "operation": "create",
+    "parameters": {
+      "segmentName": "Active"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/segments",
+      "body": {
+        "name": "Active"
+      }
+    }
+  },
+  {
+    "resource": "segments",
+    "operation": "delete",
+    "parameters": {
+      "segmentId": {
+        "mode": "id",
+        "value": "seg_1"
+      }
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/segments/seg_1"
+    }
+  },
+  {
+    "resource": "segments",
+    "operation": "get",
+    "parameters": {
+      "segmentId": {
+        "mode": "id",
+        "value": "seg_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/segments/seg_1"
+    }
+  },
+  {
+    "resource": "segments",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/segments",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "segments",
+    "operation": "listContacts",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50,
+      "segmentId": {
+        "mode": "id",
+        "value": "seg_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/segments/seg_1/contacts",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "segments",
+    "operation": "update",
+    "parameters": {
+      "segmentId": {
+        "mode": "id",
+        "value": "seg_1"
+      },
+      "segmentUpdateName": "Renamed"
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/segments/seg_1",
+      "body": {
+        "name": "Renamed"
+      }
+    }
+  },
+  {
+    "resource": "suppressions",
+    "operation": "batchAdd",
+    "parameters": {
+      "suppressionEmails": "one@example.com, two@example.com"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/suppressions/batch/add",
+      "body": {
+        "emails": ["one@example.com", "two@example.com"]
+      }
+    }
+  },
+  {
+    "resource": "suppressions",
+    "operation": "batchRemove",
+    "parameters": {
+      "suppressionRemoveBy": "emails",
+      "suppressionEmails": "one@example.com"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/suppressions/batch/remove",
+      "body": {
+        "emails": ["one@example.com"]
+      }
+    }
+  },
+  {
+    "resource": "suppressions",
+    "operation": "create",
+    "parameters": {
+      "suppressionEmail": "blocked@example.com"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/suppressions",
+      "body": {
+        "email": "blocked@example.com"
+      }
+    }
+  },
+  {
+    "resource": "suppressions",
+    "operation": "delete",
+    "parameters": {
+      "suppressionIdentifier": {
+        "mode": "id",
+        "value": "sup_1"
+      }
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/suppressions/sup_1"
+    }
+  },
+  {
+    "resource": "suppressions",
+    "operation": "get",
+    "parameters": {
+      "suppressionIdentifier": {
+        "mode": "id",
+        "value": "blocked@example.com"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/suppressions/blocked%40example.com"
+    }
+  },
+  {
+    "resource": "suppressions",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50,
+      "suppressionOrigin": "bounce"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/suppressions",
+      "query": {
+        "limit": "50",
+        "origin": "bounce"
+      }
+    }
+  },
+  {
+    "resource": "templates",
+    "operation": "create",
+    "parameters": {
+      "templateName": "Welcome",
+      "templateFrom": "noreply@example.com",
+      "templateSubject": "Welcome",
+      "templateHtml": "<p>Hi {{name}}</p>",
+      "templateVariables": {
+        "variables": [
+          {
+            "key": "name",
+            "type": "string",
+            "fallbackValue": "friend"
+          },
+          {
+            "key": "plan",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/templates",
+      "body": {
+        "name": "Welcome",
+        "from": "noreply@example.com",
+        "subject": "Welcome",
+        "html": "<p>Hi {{name}}</p>",
+        "variables": [
+          {
+            "key": "name",
+            "type": "string",
+            "fallback_value": "friend"
+          },
+          {
+            "key": "plan",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "resource": "templates",
+    "operation": "delete",
+    "parameters": {
+      "templateId": {
+        "mode": "id",
+        "value": "tmpl_1"
+      }
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/templates/tmpl_1"
+    }
+  },
+  {
+    "resource": "templates",
+    "operation": "duplicate",
+    "parameters": {
+      "templateIdDuplicate": {
+        "mode": "id",
+        "value": "tmpl_1"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/templates/tmpl_1/duplicate"
+    }
+  },
+  {
+    "resource": "templates",
+    "operation": "get",
+    "parameters": {
+      "templateId": {
+        "mode": "id",
+        "value": "tmpl_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/templates/tmpl_1"
+    }
+  },
+  {
+    "resource": "templates",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/templates",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "templates",
+    "operation": "publish",
+    "parameters": {
+      "templateIdPublish": {
+        "mode": "id",
+        "value": "tmpl_1"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/templates/tmpl_1/publish"
+    }
+  },
+  {
+    "resource": "templates",
+    "operation": "update",
+    "parameters": {
+      "templateId": {
+        "mode": "id",
+        "value": "tmpl_1"
+      },
+      "templateUpdateFields": {
+        "name": "Welcome v2",
+        "subject": "Hello"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/templates/tmpl_1",
+      "body": {
+        "name": "Welcome v2",
+        "subject": "Hello"
+      }
+    }
+  },
+  {
+    "resource": "topics",
+    "operation": "create",
+    "parameters": {
+      "topicName": "Product updates",
+      "topicDefaultSubscription": "opt_in",
+      "topicCreateOptions": {
+        "description": "News",
+        "visibility": "public"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/topics",
+      "body": {
+        "name": "Product updates",
+        "default_subscription": "opt_in",
+        "description": "News",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "resource": "topics",
+    "operation": "delete",
+    "parameters": {
+      "topicId": {
+        "mode": "id",
+        "value": "topic_1"
+      }
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/topics/topic_1"
+    }
+  },
+  {
+    "resource": "topics",
+    "operation": "get",
+    "parameters": {
+      "topicId": {
+        "mode": "id",
+        "value": "topic_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/topics/topic_1"
+    }
+  },
+  {
+    "resource": "topics",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/topics",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "topics",
+    "operation": "update",
+    "parameters": {
+      "topicId": {
+        "mode": "id",
+        "value": "topic_1"
+      },
+      "topicUpdateFields": {
+        "name": "News",
+        "description": "All news",
+        "visibility": "private"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/topics/topic_1",
+      "body": {
+        "name": "News",
+        "description": "All news",
+        "visibility": "private"
+      }
+    }
+  },
+  {
+    "resource": "webhooks",
+    "operation": "create",
+    "parameters": {
+      "webhookEndpoint": "https://example.com/hook",
+      "webhookEvents": ["email.sent"]
+    },
+    "request": {
+      "method": "POST",
+      "path": "/webhooks",
+      "body": {
+        "endpoint": "https://example.com/hook",
+        "events": ["email.sent"]
+      }
+    }
+  },
+  {
+    "resource": "webhooks",
+    "operation": "delete",
+    "parameters": {
+      "webhookId": {
+        "mode": "id",
+        "value": "wh_1"
+      }
+    },
+    "request": {
+      "method": "DELETE",
+      "path": "/webhooks/wh_1"
+    }
+  },
+  {
+    "resource": "webhooks",
+    "operation": "get",
+    "parameters": {
+      "webhookId": {
+        "mode": "id",
+        "value": "wh_1"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/webhooks/wh_1"
+    }
+  },
+  {
+    "resource": "webhooks",
+    "operation": "getEvent",
+    "parameters": {
+      "webhookId": {
+        "mode": "id",
+        "value": "wh_1"
+      },
+      "webhookEventId": "msg/1"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/webhooks/wh_1/events/msg%2F1"
+    }
+  },
+  {
+    "resource": "webhooks",
+    "operation": "list",
+    "parameters": {
+      "returnAll": false,
+      "limit": 50
+    },
+    "request": {
+      "method": "GET",
+      "path": "/webhooks",
+      "query": {
+        "limit": "50"
+      }
+    }
+  },
+  {
+    "resource": "webhooks",
+    "operation": "listEventAttempts",
+    "parameters": {
+      "webhookId": {
+        "mode": "id",
+        "value": "wh_1"
+      },
+      "webhookEventId": "msg_1",
+      "returnAll": false,
+      "limit": 10
+    },
+    "request": {
+      "method": "GET",
+      "path": "/webhooks/wh_1/events/msg_1/attempts",
+      "query": {
+        "limit": "10"
+      }
+    }
+  },
+  {
+    "resource": "webhooks",
+    "operation": "listEvents",
+    "parameters": {
+      "webhookId": {
+        "mode": "id",
+        "value": "wh_1"
+      },
+      "returnAll": false,
+      "limit": 20
+    },
+    "request": {
+      "method": "GET",
+      "path": "/webhooks/wh_1/events",
+      "query": {
+        "limit": "20"
+      }
+    }
+  },
+  {
+    "resource": "webhooks",
+    "operation": "replayEvent",
+    "parameters": {
+      "webhookId": {
+        "mode": "id",
+        "value": "wh_1"
+      },
+      "webhookEventId": "msg_1"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/webhooks/wh_1/events/msg_1/replay"
+    }
+  },
+  {
+    "resource": "webhooks",
+    "operation": "rotateSigningSecret",
+    "parameters": {
+      "webhookId": {
+        "mode": "id",
+        "value": "wh 1"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "path": "/webhooks/wh%201/signing-secret/rotate"
+    }
+  },
+  {
+    "resource": "webhooks",
+    "operation": "update",
+    "parameters": {
+      "webhookId": {
+        "mode": "id",
+        "value": "wh_1"
+      },
+      "webhookUpdateFields": {
+        "endpoint": "https://example.com/hook",
+        "events": ["email.bounced"],
+        "status": "disabled"
+      }
+    },
+    "request": {
+      "method": "PATCH",
+      "path": "/webhooks/wh_1",
+      "body": {
+        "endpoint": "https://example.com/hook",
+        "events": ["email.bounced"],
+        "status": "disabled"
+      }
+    }
+  }
+]

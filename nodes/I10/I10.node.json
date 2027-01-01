@@ -1,0 +1,14 @@
+{
+  "node": "n8n-nodes-i10.i10",
+  "nodeVersion": "2.1",
+  "codexVersion": "1.0",
+  "categories": ["Communication"],
+  "resources": {
+    "primaryDocumentation": [
+      {
+        "url": "https://docs.i10.tech"
+      }
+    ]
+  },
+  "alias": ["email", "human", "form", "wait", "hitl", "approval", "i10"]
+}

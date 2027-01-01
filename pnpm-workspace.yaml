@@ -1,0 +1,18 @@
+allowBuilds:
+  cpu-features: false
+  eslint-plugin-n8n-nodes-base: false
+  isolated-vm: false
+  ssh2: false
+  unrs-resolver: false
+
+permissions:
+  tsdown:
+    skills: false
+
+overrides:
+  qs: 6.16.1
+  semver: 7.8.6
+  tmp: 0.2.7
+
+patchedDependencies:
+  '@n8n/scan-community-package@1.9.0': patches/@n8n__scan-community-package@1.9.0.patch
