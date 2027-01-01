@@ -8,6 +8,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import {
+  chmodSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -50,6 +51,8 @@ const root = join(import.meta.dirname, '..');
 const name = `n8n-nodes-i10-e2e-${process.pid}`;
 const api = `${name}-api`;
 const setup = mkdtempSync(join(tmpdir(), 'n8n-nodes-i10-'));
+// mkdtemp makes it 0700, and n8n in its container is another user.
+chmodSync(setup, 0o755);
 const operations: Operation[] = JSON.parse(
   readFileSync(join(root, 'e2e/operations.json'), 'utf8'),
 );
@@ -434,7 +437,13 @@ try {
         '{{.State.Running}}',
         name,
       ).trim();
-      assert.equal(running, 'true', docker('logs', '--tail', '60', name));
+      assert.equal(
+        running,
+        'true',
+        execFileSync('sh', ['-c', `docker logs --tail 60 ${name} 2>&1`], {
+          encoding: 'utf8',
+        }),
+      );
       return undefined;
     }
   });
